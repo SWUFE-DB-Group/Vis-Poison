@@ -40,6 +40,8 @@ Official implementation and data resources for our **Findings of EMNLP 2026** pa
 - `configs/`
   Local task configs.
 
+## Extension to Our EMNLP Finings Work
+
 ## Models and Configs
 
 - OpenAI-compatible API settings and model-name mappings:
