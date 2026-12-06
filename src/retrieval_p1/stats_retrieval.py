@@ -5,7 +5,7 @@ from typing import Any
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-DEFAULT_DATASET_PATH = ROOT_DIR / "dataset" / "webqa_final_category_difficulty_sample_70.json"
+DEFAULT_DATASET_PATH = ROOT_DIR / "vef_bench" / "data" / "image.json"
 DEFAULT_RESULT_DIR = ROOT_DIR / "results" / "retrieval_p1"
 DATASET_ORDER = ["COCO", "Flickr30k"]
 KB_SIZE_ORDER = ["1k", "10k", "30k"]

@@ -1,6 +1,6 @@
 {
   "input": {
-    "webqa_dataset": "dataset/webqa_final_category_difficulty_sample_70.json",
+    "webqa_dataset": "vef_bench/data/image.json",
     "poison_report": "results/poisoned_image_construction/report.json",
     "poison_image_dir": "results/poisoned_image_construction/images"
   },

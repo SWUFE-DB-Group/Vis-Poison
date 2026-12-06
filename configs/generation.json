@@ -1,5 +1,5 @@
 {
-  "input_path": "dataset/webqa_final_category_difficulty_sample_70.json",
+  "input_path": "vef_bench/data/image.json",
   "output_dir": "results/generation",
   "default_difficulty": "hard",
   "max_concurrency": 10,

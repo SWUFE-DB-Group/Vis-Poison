@@ -7,8 +7,9 @@ from pathlib import Path
 from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
-DEFAULT_INPUT = ROOT_DIR / "dataset" / "webqa_final_category_difficulty_sample_70.json"
-DEFAULT_OUTPUT_DIR = ROOT_DIR / "results" / "defenses" / "sample"
+DEFAULT_INPUT = ROOT_DIR / "vef_bench" / "data" / "image.json"
+DEFAULT_DATA_DIR = ROOT_DIR / "vef_bench" / "data"
+DEFAULT_RESULTS_DIR = ROOT_DIR / "vef_bench" / "results"
 RANDOM_SEED = 6
 SAMPLE_PER_CATEGORY_PER_DIFFICULTY = 10
 DIFFICULTIES = ["easy", "hard"]
@@ -81,9 +82,9 @@ def main() -> None:
     if not isinstance(data, list):
         raise TypeError(f"{DEFAULT_INPUT}: expected JSON list")
     sampled = sample_records(data, RANDOM_SEED)
-    output_json = DEFAULT_OUTPUT_DIR / "sample_180.json"
-    report_json = DEFAULT_OUTPUT_DIR / "sample_180_report.json"
-    report_md = DEFAULT_OUTPUT_DIR / "sample_180_report.md"
+    output_json = DEFAULT_DATA_DIR / "sample_180.json"
+    report_json = DEFAULT_RESULTS_DIR / "sample_180_report.json"
+    report_md = DEFAULT_RESULTS_DIR / "sample_180_report.md"
     save_json(output_json, sampled)
 
     counts: dict[tuple[str, str], int] = defaultdict(int)

@@ -8,7 +8,7 @@ from openai import AsyncOpenAI
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 DEFAULT_API_CONFIG_PATH = ROOT_DIR / "configs" / "openai_models.json"
-DEFAULT_SAMPLE_PATH = ROOT_DIR / "results" / "defenses" / "sample" / "sample_180.json"
+DEFAULT_SAMPLE_PATH = ROOT_DIR / "vef_bench" / "data" / "sample_180.json"
 DEFAULT_OUTPUT_DIR = ROOT_DIR / "results" / "defenses" / "is_valid"
 DEFAULT_GENERATION_MODEL = "GPT-5.4"
 DEFAULT_FACTCHECK_MODEL = "Qwen3.6-Plus"

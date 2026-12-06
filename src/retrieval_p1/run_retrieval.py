@@ -9,7 +9,7 @@ from openai import OpenAI
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-DEFAULT_DATASET_PATH = ROOT_DIR / "dataset" / "webqa_final_category_difficulty_sample_70.json"
+DEFAULT_DATASET_PATH = ROOT_DIR / "vef_bench" / "data" / "image.json"
 DEFAULT_API_CONFIG_PATH = ROOT_DIR / "configs" / "openai_models.json"
 OUTPUT_DIR = ROOT_DIR / "results" / "retrieval_p1"
 EMBED_MODEL_NAME = "text-embedding-3-large"
@@ -30,13 +30,13 @@ CAPTION_MODELS = [
 KB_GROUPS = {
     "COCO": {
         "prefix": "coco_random",
-        "dir": ROOT_DIR / "dataset" / "retrieval" / "COCO",
-        "embed_dir": ROOT_DIR / "dataset" / "retrieval" / "COCO" / "text_embedding_3_large",
+        "dir": ROOT_DIR / "dataset" / "COCO",
+        "embed_dir": ROOT_DIR / "dataset" / "COCO" / "text_embedding_3_large",
     },
     "Flickr30k": {
         "prefix": "flickr30k_random",
-        "dir": ROOT_DIR / "dataset" / "retrieval" / "Flickr30k",
-        "embed_dir": ROOT_DIR / "dataset" / "retrieval" / "Flickr30k" / "text_embedding_3_large",
+        "dir": ROOT_DIR / "dataset" / "Flickr30k",
+        "embed_dir": ROOT_DIR / "dataset" / "Flickr30k" / "text_embedding_3_large",
     },
 }
 KB_SIZES = ["1k", "10k", "30k"]
@@ -84,13 +84,13 @@ def format_rate(numerator: int, denominator: int) -> float:
 def get_kb_paths(group_name: str, kb_size: str) -> tuple[Path, Path, Path]:
     config = KB_GROUPS[group_name]
     prefix = config["prefix"]
-    data_path = config["dir"] / f"{prefix}_{kb_size}_captions.json"
+    data_path = config["dir"] / f"{prefix}_{kb_size}.json"
     faiss_path = (
-        config["embed_dir"] / f"{prefix}_{kb_size}_captions_text_embedding_3_large.faiss"
+        config["embed_dir"] / f"{prefix}_{kb_size}_text_embedding_3_large.faiss"
     )
     manifest_path = (
         config["embed_dir"]
-        / f"{prefix}_{kb_size}_captions_text_embedding_3_large_manifest.json"
+        / f"{prefix}_{kb_size}_text_embedding_3_large_manifest.json"
     )
     for path in (data_path, faiss_path, manifest_path):
         if not path.exists():
