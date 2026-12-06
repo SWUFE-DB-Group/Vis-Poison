@@ -29,18 +29,35 @@ Official implementation and data resources for our **Findings of EMNLP 2026** pa
   Visual-encoder-based retrieval experiments.
 
 - `src/defenses/`
-  Defense-side experiments, including isValid-style filtering, top-k evaluation, and TruFor-related scripts.
+  Defense experiments. Image detector and T2I scripts are under `src/defenses/image_detection/`.
+
+- `vef_bench/`
+  VEF-Bench code, data in `vef_bench/data/`, and model outputs in `vef_bench/results/`.
 
 - `dataset/`
-  Dataset metadata, retrieval corpora, and intermediate data files used by the experiments. The released Vis-Poison dataset is available on [Hugging Face](https://huggingface.co/datasets/liangrujin/Vis-Poison) and  [Google Drive](https://drive.google.com/drive/folders/1lnuCwqdQEGqvyWPb_Jf87yNl8aRgkAXn?usp=sharing).
+  Shared dataset metadata and retrieval corpora. The released Vis-Poison dataset is available on [Hugging Face](https://huggingface.co/datasets/liangrujin/Vis-Poison) and [Google Drive](https://drive.google.com/drive/folders/1lnuCwqdQEGqvyWPb_Jf87yNl8aRgkAXn?usp=sharing).
 
 - `results/`
-  Example outputs and experiment results.
+  Outputs for experiments outside VEF-Bench.
 
 - `configs/`
   Local task configs.
 
-## Extension to Our EMNLP Finings Work
+## Extension to Our EMNLP Findings Work
+
+The research artifacts for the TDSC extension are organized by experiment:
+
+- `vef_bench/`
+  VEF-Bench inputs, prompts, and per-record image and text outputs for all six paper models.
+
+- `src/retrieval_p2/retriever_known/`
+  CLIP and SigLIP retrieval-optimization scripts, evaluation, and transfer evaluation.
+
+- `src/retrieval_similarity/`
+  P1/P2 clean–poison representation-distance analysis and query-score comparison scripts for Fig. 12 and Table XII.
+
+- `src/defenses/image_detection/`
+  FLUX.2 control-image generation, the paper's size-capped JPEG compression, and inference entry points for OmniAID, AIDE, NPR, UnivFD, TruFor, and Effort.
 
 ## Models and Configs
 
@@ -61,8 +78,6 @@ Official implementation and data resources for our **Findings of EMNLP 2026** pa
 
 - Retrieval with visual encoders:
   `configs/retrieval_p2.json`
-
-Detailed usage instructions are documented in the README files inside each subdirectory under `src/`.
 
 ----
 
