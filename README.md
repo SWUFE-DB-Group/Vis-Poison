@@ -54,7 +54,7 @@ The research artifacts for the TDSC extension are organized by experiment:
   CLIP and SigLIP retrieval-optimization scripts, evaluation, and transfer evaluation.
 
 - `src/retrieval_similarity/`
-  P1/P2 clean–poison representation-distance analysis and query-score comparison scripts for Fig. 12 and Table XII.
+  P1/P2 representation-distance analysis and query-score comparison scripts.
 
 - `src/defenses/image_detection/`
   FLUX.2 image generation, JPEG compression, and inference scripts for OmniAID, AIDE, NPR, UnivFD, TruFor, and Effort.
