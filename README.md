@@ -57,7 +57,7 @@ The research artifacts for the TDSC extension are organized by experiment:
   P1/P2 clean–poison representation-distance analysis and query-score comparison scripts for Fig. 12 and Table XII.
 
 - `src/defenses/image_detection/`
-  FLUX.2 control-image generation, the paper's size-capped JPEG compression, and inference entry points for OmniAID, AIDE, NPR, UnivFD, TruFor, and Effort.
+  FLUX.2 image generation, JPEG compression, and inference scripts for OmniAID, AIDE, NPR, UnivFD, TruFor, and Effort.
 
 ## Models and Configs
 
